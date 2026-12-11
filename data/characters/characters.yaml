@@ -1,0 +1,25 @@
+# Definición de personajes para el Dungeon Discovery Tracker
+# Valores son los valores efectivos (sin calcular modificadores a partir de atributos)
+
+characters:
+  - id: pj1
+    name: Character JJ
+    player: JJ
+    skills:
+      - name: perception
+        values: [10, 14]
+      - name: investigation
+        values: [2, 17]
+      - name: insight
+        values: [10, 13]
+  
+  - id: pj2
+    name: Character Alfonso
+    player: Alfonso
+    skills:
+      - name: perception
+        values: [10, 12]
+      - name: investigation
+        values: [5, 15]
+      - name: insight
+        values: [3, 13]

@@ -1,0 +1,23 @@
+# Mazmorra Death House - Ejemplo orientativo
+
+id: death_house
+name: Death House
+levels:
+  - id: ground_floor
+    name: Planta baja
+    rooms:
+      - id: entrance_hall
+        name: Vestíbulo
+        checks:
+          - id: hidden_door
+            type: secret
+            skill: perception
+            dc: 13
+            description: "Puerta secreta tras el tapiz."
+            success_info: "El personaje descubre el mecanismo y la puerta."
+          - id: old_document
+            type: clue
+            skill: investigation
+            dc: 12
+            description: "Documento oculto entre los libros."
+            success_info: "Encuentra el documento y puede leer su contenido."
