@@ -114,14 +114,25 @@ class LocalMemoryService:
         self.dungeons = {dungeon.id: dungeon for dungeon in self.load_dungeons(Path("data/dungeons"))}
         self.dungeon_states = self.load_dungeon_states(Path("data/dungeon_states.yaml"))
 
-    def get(self, storage_type: MemoryStorageType, object_id: str) -> Optional[Any]:
+    def get_all(self, storage_type: MemoryStorageType) -> list[Any]:
+        """Retrieve all objects of a specific type from local memory."""
+        if storage_type == MemoryStorageType.CHARACTER:
+            return list(self.characters.values())
+        elif storage_type == MemoryStorageType.DUNGEON:
+            return list(self.dungeons.values())
+        elif storage_type == MemoryStorageType.DUNGEON_STATE:
+            return list(self.dungeon_states.values())
+        else:
+            raise ValueError(f"Unknown storage type: {storage_type}")
+
+    def get(self, storage_type: MemoryStorageType, id: str) -> Optional[Any]:
         """Retrieve an object from local memory based on its type and ID."""
         if storage_type == MemoryStorageType.CHARACTER:
-            return self.characters.get(object_id)
+            return self.characters.get(id)
         elif storage_type == MemoryStorageType.DUNGEON:
-            return self.dungeons.get(object_id)
+            return self.dungeons.get(id)
         elif storage_type == MemoryStorageType.DUNGEON_STATE:
-            return self.dungeon_states.get(object_id)
+            return self.dungeon_states.get(id)
         else:
             raise ValueError(f"Unknown storage type: {storage_type}")
 

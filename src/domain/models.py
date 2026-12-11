@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional, Tuple
 from enum import Enum
 
 from pydantic import BaseModel, Field
@@ -28,6 +28,13 @@ class Character(BaseModel):
     name: str = Field(..., description="Visible name")
     player: str = Field(..., description="Player name")
     skills: List[CharacterSkill] = Field(default_factory=list)
+
+    def get_skill_values(self, skill_name: str) -> Tuple[int, int]:
+        """Return a dictionary of skill names to their effective values."""
+        for skill in self.skills:
+            if skill.name == skill_name:
+                return skill.values
+        return (0, 0)
 
 
 class DungeonCheck(BaseModel):
@@ -74,7 +81,7 @@ class DungeonState(BaseModel):
 
 # Modelos para la evaluación de CDs
 class SkillEvaluationResult(BaseModel):
-    """Result of the skill evaluation against the DC."""
+    """Resultado de la evaluación de habilidad frente a CD."""
 
     skill: str
     dc: int
